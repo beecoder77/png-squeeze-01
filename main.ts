@@ -18,8 +18,12 @@ import { inflateSync, deflateSync } from 'node:zlib';
 
 const W = 1280;
 const H = 720;
-const INPUT_DIR = process.argv[2] ?? '/input';
-const OUTPUT_DIR = process.argv[3] ?? '/output';
+// Input/output directories: the grader's process driver hands them over as
+// MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR (its stand-ins for the /input
+// and /output mounts); the docker sandbox mounts /input and /output, so
+// those are the defaults. Command-line paths win when given (local runs).
+const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR ?? process.argv[2] ?? '/input';
+const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? process.argv[3] ?? '/output';
 
 // ---------------------------------------------------------------- PNG decode
 function paeth(a, b, c) {
